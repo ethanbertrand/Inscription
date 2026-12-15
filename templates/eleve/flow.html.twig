@@ -50,6 +50,14 @@
                     </div>
 
                     <div class="flow-form">
+                        {% if form.nouveauxParents is defined and eleve.parentEleve|length > 0 %}
+    <h2>Parents déjà enregistrés</h2>
+    <ul>
+        {% for p in eleve.parentEleve %}
+            <li>{{ p.nom }} {{ p.prenom }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
 {{ form_start(form, { attr: { class: 'crud-form', 'data-turbo': 'false' } }) }}
     <div class="crud-form__fields">
         {{ form_widget(form) }}
@@ -206,6 +214,83 @@ const refreshEntry = (entry) => {
 
     check.addEventListener('change', refresh);
     refresh();   // état initial (reprise d'un brouillon)
+})();
+</script>
+<script>
+(() => {
+    const form = document.querySelector('form.crud-form') ?? document.querySelector('form');
+    const check = form.querySelector('input[type="checkbox"][name$="[ajouterMedecin]"]');
+    const selectRow = form.querySelector('.js-row-medecin-select');
+    const newRows = form.querySelectorAll('.js-row-medecin-new');
+    if (!check || !selectRow || newRows.length === 0) return;   // pas sur cette étape
+
+    const setState = (row, visible) => {
+        row.hidden = !visible;
+        // un champ désactivé n'est pas envoyé
+        row.querySelectorAll('input, select').forEach((el) => { el.disabled = !visible; });
+    };
+
+    const refresh = () => {
+        setState(selectRow, !check.checked);
+        newRows.forEach((row) => setState(row, check.checked));
+    };
+
+    check.addEventListener('change', refresh);
+    refresh();   // état initial (reprise d'un brouillon)
+})();
+</script>
+<script>
+(() => {
+    const form = document.querySelector('form.crud-form') ?? document.querySelector('form');
+    const check = form.querySelector('input[type="checkbox"][name$="[ajouterSecu]"]');
+    const selectRow = form.querySelector('.js-row-secu-select');
+    const newRows = form.querySelectorAll('.js-row-secu-new');
+    if (!check || !selectRow || newRows.length === 0) return;   // pas sur cette étape
+
+    const setState = (row, visible) => {
+        row.hidden = !visible;
+        // un champ désactivé n'est pas envoyé
+        row.querySelectorAll('input, select').forEach((el) => { el.disabled = !visible; });
+    };
+
+    const refresh = () => {
+        setState(selectRow, !check.checked);
+        newRows.forEach((row) => setState(row, check.checked));
+    };
+
+    check.addEventListener('change', refresh);
+    refresh();   // état initial (reprise d'un brouillon)
+})();
+</script>
+<script>
+(() => {
+    const list = document.querySelector('.js-nouveaux-parents');
+    if (!list) return;   // pas sur cette étape
+
+    let index = list.children.length;
+
+    const decorate = (entry) => {
+        if (entry.querySelector('.js-remove')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'js-remove';
+        btn.textContent = 'Supprimer ce parent';
+        btn.addEventListener('click', () => entry.remove());
+        entry.appendChild(btn);
+    };
+
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.textContent = 'Ajouter un nouveau parent';
+    add.addEventListener('click', () => {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = list.dataset.prototype.replace(/__name__/g, index++);
+        list.appendChild(wrapper);
+        decorate(wrapper);
+    });
+    list.after(add);
+
+    [...list.children].forEach(decorate);
 })();
 </script>
 {% endblock %}

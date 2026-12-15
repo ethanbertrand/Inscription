@@ -135,12 +135,10 @@ private ?AssuranceScolaire $AssuranceScolaire = null;
 
     // ---------- Étape sante ----------
 
-    #[Assert\NotNull(groups: ['sante'])]
-    #[ORM\ManyToOne(inversedBy: 'eleves')]
+    #[ORM\ManyToOne(inversedBy: 'eleves', cascade: ['persist'])]
     private ?Medecin $medecin_eleve = null;
 
-    #[Assert\NotNull(groups: ['sante'])]
-    #[ORM\ManyToOne(inversedBy: 'eleves')]
+    #[ORM\ManyToOne(inversedBy: 'eleves', cascade: ['persist'])]
     private ?SecuriteSocial $secu_eleve = null;
 
     #[Assert\NotNull(groups: ['sante'])]

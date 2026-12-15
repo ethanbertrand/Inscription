@@ -27,13 +27,13 @@ class LesParent
     #[ORM\Column]
     private ?int $Tel_portable = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?int $Tel_fixe = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?int $Tel_entreprise = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $Poste = null;
 
     #[ORM\ManyToOne(inversedBy: 'lesParents')]
@@ -108,23 +108,9 @@ class LesParent
         return $this->Tel_fixe;
     }
 
-    public function setTelFixe(int $Tel_fixe): static
-    {
-        $this->Tel_fixe = $Tel_fixe;
-
-        return $this;
-    }
-
     public function getTelEntreprise(): ?int
     {
         return $this->Tel_entreprise;
-    }
-
-    public function setTelEntreprise(int $Tel_entreprise): static
-    {
-        $this->Tel_entreprise = $Tel_entreprise;
-
-        return $this;
     }
 
     public function getPoste(): ?string
@@ -132,12 +118,6 @@ class LesParent
         return $this->Poste;
     }
 
-    public function setPoste(string $Poste): static
-    {
-        $this->Poste = $Poste;
-
-        return $this;
-    }
 
     public function getStatutParent(): ?Statut
     {
@@ -177,4 +157,25 @@ class LesParent
 
         return $this;
     }
+
+    public function setTelFixe(?int $Tel_fixe): static
+{
+    $this->Tel_fixe = $Tel_fixe;
+
+    return $this;
+}
+
+public function setTelEntreprise(?int $Tel_entreprise): static
+{
+    $this->Tel_entreprise = $Tel_entreprise;
+
+    return $this;
+}
+
+public function setPoste(?string $Poste): static
+{
+    $this->Poste = $Poste;
+
+    return $this;
+}
 }
